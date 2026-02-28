@@ -27,3 +27,16 @@ def create_expense(amount: float, description: str) -> Expense:
         category=category,
         created_at=date.today(),
     )
+    
+def summarize_by_category(expenses):
+    """
+    Return total amount spent per category.
+    """
+    summary = {}
+
+    for expense in expenses:
+        summary[expense.category] = (
+            summary.get(expense.category, 0) + expense.amount
+        )
+
+    return summary

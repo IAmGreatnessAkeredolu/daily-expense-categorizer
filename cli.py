@@ -1,4 +1,4 @@
-from app.core import create_expense
+from app.core import create_expense, summarize_by_category
 from app.storage import load_expenses, save_expenses
 
 
@@ -19,6 +19,12 @@ def main():
     expenses.append(expense)
 
     save_expenses(expenses)
+    
+    print("\n📊 Summary by category:")
+    summary = summarize_by_category(expenses)
+
+    for category, total in summary.items():
+        print(f"- {category}: ${total:.2f}")
 
     print("\nSaved!")
     print(f"{expense.description} → {expense.category} (${expense.amount:.2f})")
